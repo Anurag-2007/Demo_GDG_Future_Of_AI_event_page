@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GDG IIITK</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Courier New", monospace;
+        background: #0a0e27;
+        color: #00ff88;
+        min-height: 100vh;
+      }
+      .container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #00ff88;
+      }
+      .header img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .hero {
+        background: rgba(0, 255, 136, 0.05);
+        border: 2px solid #00ff88;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+      }
+      .hero h1 {
+        font-size: 2rem;
+        color: #00ff88;
+        margin-bottom: 1rem;
+        text-shadow: 0 0 15px #00ff88;
+      }
+      .hero p {
+        color: #00aeff;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+      .details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+      }
+      .detail {
+        padding: 0.8rem;
+        background: rgba(0, 174, 255, 0.1);
+        border-left: 3px solid #00aeff;
+      }
+      .detail strong {
+        display: block;
+        color: #00ff88;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        margin-bottom: 0.2rem;
+      }
+      .terminal {
+        background: rgba(10, 14, 39, 0.9);
+        border: 2px solid #00ff88;
+        padding: 2rem;
+        box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+      }
+      .terminal h3 {
+        color: #00ff88;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15rem;
+        font-size: 18px;
+      }
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 0.4rem;
+        color: #00ff88;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.7rem;
+        background: rgba(0, 255, 136, 0.05);
+        border: 1px solid #00ff88;
+        color: #00aeff;
+        font-family: "Courier New", monospace;
+        transition: all 0.3s;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #00aeff;
+        box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+      }
+      textarea {
+        resize: vertical;
+        min-height: 70px;
+      }
+      .checkbox {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .checkbox input {
+        width: auto;
+        accent-color: #00ff88;
+      }
+      .checkbox label {
+        margin: 0;
+        text-transform: none;
+        font-size: 0.85rem;
+      }
+      button {
+        background: rgba(0, 255, 136, 0.1);
+        color: #00ff88;
+        padding: 1rem;
+        border: 2px solid #00ff88;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        font-family: "Courier New", monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.15rem;
+        transition: all 0.3s;
+        margin-top: 1rem;
+      }
+      button:hover {
+        background: rgba(0, 255, 136, 0.2);
+        box-shadow: 0 0 25px rgba(0, 255, 136, 0.5);
+        transform: translateY(-2px);
+      }
+      .success {
+        display: none;
+        background: rgba(0, 255, 136, 0.1);
+        color: #00ff88;
+        padding: 1rem;
+        text-align: center;
+        margin-top: 1rem;
+        border: 2px solid #00ff88;
+        text-transform: uppercase;
+      }
+      .footer {
+        text-align: center;
+        padding: 2rem 1rem 1rem;
+        margin-top: 2rem;
+        border-top: 2px solid #00ff88;
+        color: #00aeff;
+        font-size: 0.85rem;
+      }
+      .cursor {
+        display: inline-block;
+        width: 10px;
+        height: 20px;
+        background: #00ff88;
+        margin-left: 5px;
+        animation: blink 1s infinite;
+      }
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* MOBILE RESPONSIVE */
+      @media (max-width: 768px) {
+        .container {
+          padding: 1rem;
+        }
+        .hero h1 {
+          font-size: 1.5rem;
+        }
+        .hero p {
+          font-size: 0.95rem;
+        }
+        .details {
+          grid-template-columns: 1fr;
+        }
+        .terminal {
+          padding: 1.5rem;
+        }
+        .terminal h3 {
+          font-size: 16px;
+        }
+        button {
+          font-size: 0.95rem;
+          padding: 0.8rem;
+        }
+        input,
+        select,
+        textarea {
+          padding: 0.6rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 1.2rem;
+        }
+        .hero p {
+          font-size: 0.9rem;
+        }
+        .terminal h3 {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="logo">
+          <img src="https://i.ibb.co/JRV9dXgh/LOGO-modified.png" alt="LOGO-modified" height="120px" width="290px"/>
+        </div>
+      </header>
+
+      <div class="hero">
+        <h1>> THE FUTURE OF AI<span class="cursor"></span></h1>
+        <p>
+          At "Future of AI", powered by GDG, we won't just discuss AI — we will
+          build it. Experience live demos of AI models, LLMs, and next-gen tech
+          that will ignite your inner innovator 🚀
+        </p>
+        <div class="details">
+          <div class="detail"><strong>Date</strong>Oct 10, 2025</div>
+          <div class="detail"><strong>Time</strong>5 PM</div>
+          <div class="detail">
+            <strong>Location</strong>IIIT Kalyani, Academic block
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <h3>Initiate_Registration()</h3>
+        <form id="form">
+          <div class="form-group">
+            <label>Name *</label>
+            <input type="text" required />
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" required />
+          </div>
+          <div class="form-group">
+            <label>Experience *</label>
+            <select required>
+              <option value="">Select</option>
+              <option>Beginner</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Interests</label>
+            <textarea placeholder="LLMs, Computer Vision..."></textarea>
+          </div>
+          <div class="form-group checkbox">
+            <input type="checkbox" required />
+            <label>I agree to the terms</label>
+          </div>
+          <button type="submit">Execute Registration</button>
+          <div id="msg" class="success">> Access Granted</div>
+        </form>
+      </div>
+
+      <footer class="footer">
+        <p>&copy; 2025 GDG - On Campus - IIIT Kalyani</p>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById("form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const msg = document.getElementById("msg");
+        msg.style.display = "block";
+        setTimeout(() => {
+          this.reset();
+          setTimeout(() => (msg.style.display = "none"), 3000);
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
